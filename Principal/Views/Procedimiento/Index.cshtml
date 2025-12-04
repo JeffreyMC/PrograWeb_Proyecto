@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Proyecto1.Models.Procedimiento>
+
+@{
+    ViewData["Title"] = "Lista de procedimientos";
+}
+
+
+<p>
+    <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-circle-fill"></i> Registrar procedimiento</a>
+</p>
+<table class="table table-bordered table-responsive">
+    <thead>
+        <tr>
+            <th>
+                Nombre del cliente
+            </th>
+            <th>
+                Nombre de la mascota
+            </th>
+            <th>
+                Tipo de consulta
+            </th>
+            <th>
+                Incluye
+            </th>
+            <th>
+                Precio
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estado)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <form method="get" asp-action="Index" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="cedulaBuscar" class="form-control" placeholder="Buscar por Identificacion del dueno" />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <a asp-action="Index" class="btn btn-secondary">Limpiar</a>
+        </div>
+    </form>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Dueno.NombreCompleto)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Mascota.Nombre)
+                </td>
+                <td>
+                    @item.TipoDeConsulta.Consulta
+                </td>
+                <td>
+                    @item.TipoDeConsulta.Incluye
+                </td>
+                <td>
+                    ₡@item.TipoDeConsulta.Precio
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Estado)
+                </td>
+                <td class="text-center">
+                    @Html.ActionLink("Editar", "Edit", new { item.Id }, new { @class = "btn btn-primary btn-sm" })
+                    @Html.ActionLink("Detalles", "Details", new { item.Id }, new { @class = "btn btn-dark btn-sm" })
+                    @Html.ActionLink("Eliminar", "Delete", new { item.Id }, new { @class = "btn btn-danger btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,70 @@
+﻿@model Proyecto1.Models.Mascota
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h4>Mascota</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="ClienteId" class="control-label">Nombre del cliente</label>
+                <select asp-for="ClienteId" class="form-control" asp-items="@(ViewBag.clientes)">
+                    <option value="">--Selecciona un cliente--</option>
+                </select>
+                <span asp-validation-for="ClienteId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label">Nombre de la mascota</label>
+                <input asp-for="Nombre" class="form-control">
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Especie" class="control-label">Especie</label>
+                <select asp-for="Especie" class="form-control" asp-items="@(new SelectList(ViewBag.lista))">
+                <option value="">--Selecciona una especie--</option>
+                </select>
+                <span asp-validation-for="Especie" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Raza" class="control-label">Raza</label>
+                <input asp-for="Raza" class="form-control" />
+                <span asp-validation-for="Raza" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Color" class="control-label">Color</label>
+                <input asp-for="Color" class="form-control" />
+                <span asp-validation-for="Color" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UltimaFechaAtencion" class="control-label">Ultima Fecha de atencion</label>
+                <input type="date" asp-for="UltimaFechaAtencion" class="form-control" />
+                <span asp-validation-for="UltimaFechaAtencion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TelefonoDueno" class="control-label">Telefono</label>
+                <input asp-for="TelefonoDueno" class="form-control" />
+                <span asp-validation-for="TelefonoDueno" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmailDueno" class="control-label">Correo</label>
+                <input asp-for="EmailDueno" class="form-control" />
+                <span asp-validation-for="EmailDueno" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-4">
+                <input type="submit" value="Registrar mascota" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Ir a lista de mascotas</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

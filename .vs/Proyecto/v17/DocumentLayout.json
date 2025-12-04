@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Jeff_MC\\Documents\\Proyectos_VS\\Proyecto\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{74111FBE-A0A5-1EAE-6909-F7D2FC7ABBDC}|Principal\\Principal.csproj|c:\\users\\jeff_mc\\documents\\proyectos_vs\\proyecto\\principal\\views\\mascota\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{74111FBE-A0A5-1EAE-6909-F7D2FC7ABBDC}|Principal\\Principal.csproj|solutionrelative:principal\\views\\mascota\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{74111FBE-A0A5-1EAE-6909-F7D2FC7ABBDC}|Principal\\Principal.csproj|c:\\users\\jeff_mc\\documents\\proyectos_vs\\proyecto\\principal\\views\\mascota\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{74111FBE-A0A5-1EAE-6909-F7D2FC7ABBDC}|Principal\\Principal.csproj|solutionrelative:principal\\views\\mascota\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEEF427C-167E-6801-3616-B78E50469F55}|Clientes\\Clientes.csproj|c:\\users\\jeff_mc\\documents\\proyectos_vs\\proyecto\\clientes\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DEEF427C-167E-6801-3616-B78E50469F55}|Clientes\\Clientes.csproj|solutionrelative:clientes\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Jeff_MC\\Documents\\Proyectos_VS\\Proyecto\\Principal\\Views\\Mascota\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Principal\\Views\\Mascota\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Jeff_MC\\Documents\\Proyectos_VS\\Proyecto\\Principal\\Views\\Mascota\\Edit.cshtml",
+              "RelativeToolTip": "Principal\\Views\\Mascota\\Edit.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-15T00:12:55.386Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Jeff_MC\\Documents\\Proyectos_VS\\Proyecto\\Principal\\Views\\Mascota\\Create.cshtml",
+              "RelativeDocumentMoniker": "Principal\\Views\\Mascota\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Jeff_MC\\Documents\\Proyectos_VS\\Proyecto\\Principal\\Views\\Mascota\\Create.cshtml",
+              "RelativeToolTip": "Principal\\Views\\Mascota\\Create.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABMAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-15T00:12:52.792Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Jeff_MC\\Documents\\Proyectos_VS\\Proyecto\\Clientes\\appsettings.json",
+              "RelativeDocumentMoniker": "Clientes\\appsettings.json",
+              "ToolTip": "C:\\Users\\Jeff_MC\\Documents\\Proyectos_VS\\Proyecto\\Clientes\\appsettings.json",
+              "RelativeToolTip": "Clientes\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-15T00:10:33.623Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

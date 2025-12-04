@@ -1,0 +1,70 @@
+﻿@model Proyecto1.Models.Procedimiento
+
+@{
+    ViewData["Title"] = "Eliminar procedimiento";
+}
+
+<h3>Esta seguro de eliminar este registro?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Id del procedimiento
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Id
+        </dd>
+        <dt class="col-sm-2">
+            Nombre del dueno
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Dueno.NombreCompleto
+        </dd>
+        <dt class="col-sm-2">
+            Nombre mascota
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Mascota.Nombre
+        </dd>
+        <dt class="col-sm-2">
+            Tipo de consulta
+        </dt>
+        <dd class="col-sm-10">
+            @Model.TipoDeConsulta.Consulta
+        </dd>
+        <dt class="col-sm-2">
+            Incluye
+        </dt>
+        <dd class="col-sm-10">
+            @Model.TipoDeConsulta.Incluye
+        </dd>
+        <dt class="col-sm-2">
+            Precio
+        </dt>
+        <dd class="col-sm-10">
+            @Model.TipoDeConsulta.Precio
+        </dd>
+        <dt class="col-sm-2">
+            Precio con IVA (13%)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.TipoDeConsulta != null)
+            {
+                var precioConIVA = Model.TipoDeConsulta.Precio * 1.13;
+                @precioConIVA.ToString("C0", System.Globalization.CultureInfo.CreateSpecificCulture("es-CR"))
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Estado)
+        </dd>
+    </dl>
+    
+    <form asp-action="DeleteConfirmed">
+        <input type="submit" value="Delete" class="btn btn-danger mb-4 mt-4" /> </br>
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <a asp-action="Index">Volver a la lista</a>
+    </form>
+</div>

@@ -1,0 +1,53 @@
+﻿@model Proyecto1.Models.Empleado
+
+@{
+    ViewData["Title"] = "Detalles Empleado";
+}
+
+
+<div>
+    <h4>Empleado</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Cedula)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Cedula)
+        </dd>
+        <dt class = "col-sm-2">
+            Fecha de nacimiento
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.FechaNacimiento.ToString("dd-MM-yyyy")
+        </dd>
+        <dt class = "col-sm-2">
+            Fecha de ingreso
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.FechaIngreso.ToString("dd-MM-yyyy")
+        </dd>
+        <dt class = "col-sm-2">
+            Fecha de retiro
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.FechaRetiro.ToString("dd-MM-yyyy")
+        </dd>
+        <dt class = "col-sm-2">
+            Salario por dia
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SalarioXDia)
+        </dd>
+        <dt class = "col-sm-2">
+            Tipo de empleado
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.TipoDeEmpleado)
+        </dd>
+    </dl>
+</div>
+<div>
+    @Html.ActionLink("Editar", "Edit", new { Model.Cedula }) |
+    <a asp-action="Index">Volver a la lista</a>
+</div>

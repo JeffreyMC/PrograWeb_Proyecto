@@ -1,0 +1,33 @@
+[
+  {
+    "Name": "Procedimientos API",
+    "Projects": [
+      {
+        "Path": "Principal\\Principal.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clientes\\Clientes.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Mascotas\\Mascotas.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Empleados\\Empleados.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Procedimientos_Mascotas\\Procedimientos_Mascotas.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Reportes\\Reportes.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

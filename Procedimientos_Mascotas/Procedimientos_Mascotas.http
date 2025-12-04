@@ -1,0 +1,6 @@
+@Procedimientos_Mascotas_HostAddress = http://localhost:5150
+
+GET {{Procedimientos_Mascotas_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,62 @@
+﻿@model Proyecto1.Models.Mascota
+
+@{
+    ViewData["Title"] = "Borrar registro";
+}
+
+
+<h3>Esta seguro/a que desea eliminar este registro?</h3>
+<div>
+    <h4>Mascota</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Cedula del dueno
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ClienteId)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Especie)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Especie)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Raza)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Raza)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Color)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Color)
+        </dd>
+        <dt class = "col-sm-2">
+            Ultima Fecha de Atencion
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.UltimaFechaAtencion)
+        </dd>
+        <dt class = "col-sm-2">
+            Telefono
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.TelefonoDueno)
+        </dd>
+        <dt class = "col-sm-2">
+            Correo
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.EmailDueno)
+        </dd>
+    </dl>
+    
+    <form asp-action="DeleteConfirmed" class="mt-4">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="submit" value="Borrar" class="btn btn-danger" /> |
+        <a asp-action="Index">Volver a la lista</a>
+    </form>
+</div>

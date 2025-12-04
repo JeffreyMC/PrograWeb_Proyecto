@@ -1,0 +1,132 @@
+﻿@model Proyecto1.Models.Procedimiento
+
+@{
+    ViewData["Title"] = "Editar procedimiento";
+}
+
+
+<h4>Procedimiento</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="ClienteId" class="control-label">Nombre del cliente</label>
+                <select asp-for="ClienteId" class="form-control" id="ClienteId" asp-items="@(ViewBag.clientes)">
+                    <option value="">--Selecciona un cliente--</option>
+                </select>
+                <span asp-validation-for="ClienteId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MascotaId" class="control-label">Nombre de la mascota</label>
+                <select asp-for="MascotaId" class="form-control" id="MascotaId">
+                    <option value="">--Seleccione una mascota--</option>
+                </select>
+                <span asp-validation-for="MascotaId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="TipoDeConsulta">Tipo de Procedimiento</label>
+                <select id="TipoDeConsulta" name="tipoSeleccionado" class="form-control">
+                    <option value="">-- Seleccione un procedimiento --</option>
+                    @foreach (var tipo in ViewBag.TiposConsulta)
+                    {
+                        <option value="@tipo.Id"
+                                data-incluye="@tipo.Incluye"
+                                data-precio="@tipo.Precio"
+                                selected="@(Model.TipoDeConsulta != null && Model.TipoDeConsulta.Id == tipo.Id ? "selected" : null)">
+                            @tipo.Consulta - ₡@tipo.Precio
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="form-group mt-2">
+                <label>Incluye:</label>
+                <p id="IncluyeProcedimiento" class="fw-bold"></p>
+            </div>
+            <div class="form-group">
+                <label>Precio con IVA (13%):</label>
+                <p id="PrecioConIVA" class="fw-bold"></p>
+            </div>
+            <div class="form-group">
+                <label asp-for="Estado" class="control-label">Estado</label>
+                <select asp-for="Estado" class="form-control">
+                    <option value="">--Seleccione un estado--</option>
+                    @foreach (var estado in ViewBag.Estados)
+                    {
+                        <option value="@estado">
+                            @estado
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Guardar" class="btn btn-primary mt-4 mb-4" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        const select = document.getElementById('TipoDeConsulta');
+        const incluye = document.getElementById('IncluyeProcedimiento');
+        const precioConIVA = document.getElementById('PrecioConIVA');
+
+        select.addEventListener('change', function() {
+            const opcion = select.selectedOptions[0];
+            if (opcion.value === "") {
+                incluye.textContent = "";
+                precioConIVA.textContent = "";
+                return;
+            }
+
+            const incluyeText = opcion.getAttribute('data-incluye');
+            const precio = parseFloat(opcion.getAttribute('data-precio'));
+            const precioIVA = precio * 1.13;
+
+            incluye.textContent = incluyeText;
+            precioConIVA.textContent = precioIVA.toLocaleString('es-CR', { style: 'currency', currency: 'CRC', minimumFractionDigits: 0});
+        });
+
+         // Script para cargar las mascotas de acuerdo al cliente seleccionado
+             document.addEventListener("DOMContentLoaded", function() {
+            // Hacer la solicitud AJAX para obtener las mascotas
+            fetch("https://localhost:7124/api/Mascotas")
+                .then(response => response.json())
+                .then(data => {
+                    // Obtener el select
+                    const mascotaSelect = document.getElementById("MascotaId");
+
+                    //Limpiaa el dropdown antes de llenarlo
+                    mascotaSelect.innerHTML = "<option value=''>Seleccione una mascota</option>";
+
+                    //recorre las mascotas y agregar las opciones al dropdown
+                    data.forEach(mascota => {
+                        const option = document.createElement("option");
+                        option.value = mascota.id;
+                        option.textContent = mascota.nombre;
+
+                        //si la mascota en el procedimiento es la que corresponde la selecciona
+                        if (mascota.id === @Model.MascotaId) {
+                            option.selected = true;
+                        }
+
+                        mascotaSelect.appendChild(option);
+                    });
+                })
+                .catch(error => console.error("Error al cargar las mascotas:", error));
+        });
+    </script>
+}

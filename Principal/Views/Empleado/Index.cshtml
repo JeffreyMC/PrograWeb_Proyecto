@@ -1,0 +1,71 @@
+﻿@model IEnumerable<Proyecto1.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Lista empleados";
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-circle-fill"></i> Registrar empleado</a>
+</p>
+<table class="table table-bordered table-responsive">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Cedula)
+            </th>
+            <th>
+                Fecha de nacimiento
+            </th>
+            <th>
+                Fecha Ingreso
+            </th>
+            <th>
+                Salario por dia
+            </th>
+            <th>
+                Fecha Retiro
+            </th>
+            <th>
+                Tipo de empleado
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <form method="get" asp-action="Index" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="cedulaBuscar" class="form-control" placeholder="Buscar por Cédula" />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <a asp-action="Index" class="btn btn-secondary">Limpiar</a>
+        </div>
+    </form>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cedula)
+                </td>
+                <td>
+                    @item.FechaNacimiento.ToString("dd-MM-yyyy")
+                </td>
+                <td>
+                    @item.FechaIngreso.ToString("dd-MM-yyyy")
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SalarioXDia)
+                </td>
+                <td>
+                    @item.FechaRetiro.ToString("dd-MM-yyyy")
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TipoDeEmpleado)
+                </td>
+                <td class="text-center">
+                    @Html.ActionLink("Editar", "Edit", new { item.Cedula }, new { @class = "btn btn-primary btn-sm" })
+                    @Html.ActionLink("Detalles", "Details", new { item.Cedula }, new { @class = "btn btn-dark btn-sm" })
+                    @Html.ActionLink("Eliminar", "Delete", new { item.Cedula }, new { @class = "btn btn-danger btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

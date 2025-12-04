@@ -1,0 +1,92 @@
+﻿@model IEnumerable<Proyecto1.Models.Mascota>
+
+@{
+    ViewData["Title"] = "Lista de Mascotas";
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-circle-fill"></i> Registrar Mascota</a>
+</p>
+<table class="table table-bordered table-responsive">
+    <thead>
+        <tr>
+            <th>
+                ID 
+            </th>
+            <th>
+                Cedula del Dueno
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Especie)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Raza)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Color)
+            </th>
+            <th>
+                Ultima fecha de atencion
+            </th>
+            <th>
+                Telefono
+            </th>
+            <th>
+                Correo
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+
+    @if (@Model == null)
+    {
+        <h1 class="text-center mb-3">No se encontraron registros</h1>
+    }
+    else
+    {
+        <form method="get" asp-action="Index" class="mb-3">
+            <div class="input-group">
+                <input type="text" name="cedulaBuscar" class="form-control" placeholder="Buscar por Cédula" />
+                <button type="submit" class="btn btn-primary">Buscar</button>
+                <a asp-action="Index" class="btn btn-secondary">Limpiar</a>
+            </div>
+        </form>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ClienteId)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Especie)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Raza)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Color)
+                    </td>
+                    <td>
+                        @item.UltimaFechaAtencion.ToString("dd-MM-yyyy")
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TelefonoDueno)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EmailDueno)
+                    </td>
+                    <td class="text-center">
+                        @Html.ActionLink("Editar", "Edit", new { item.Id }, new { @class = "btn btn-primary btn-sm" })
+                        @Html.ActionLink("Detalles", "Details", new { item.Id }, new { @class = "btn btn-dark btn-sm" })
+                        @Html.ActionLink("Eliminar", "Delete", new { item.Id }, new { @class = "btn btn-danger btn-sm" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    }
+
+</table>

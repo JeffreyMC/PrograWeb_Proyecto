@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Proyecto1.Models.Procedimiento>
+
+@{
+    ViewData["Title"] = "Procedimientos";
+}
+
+<h1 class="text-center mb-3">Procedimientos de vacunacion anual para la siguiente semana</h1>
+
+<table class="table table-bordered table-responsive">
+    <thead>
+        <tr>
+            <th>
+                Nombre del cliente
+            </th>
+            <th>
+                Identificacion
+            </th>
+            <th>
+                Telefono
+            </th>
+            <th>
+                Nombre de la mascota
+            </th>
+            <th>
+                Tipo de consulta
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estado)
+            </th>
+            <th>
+                Ultima fecha de vacunacion
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Dueno.NombreCompleto)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClienteId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Dueno.Telefono)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Mascota.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TipoDeConsulta.Consulta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Estado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Mascota.UltimaFechaAtencion)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
